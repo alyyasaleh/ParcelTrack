@@ -3,6 +3,9 @@
 -- The website never connects as "root". It can read and change rows, but cannot drop tables.
 -- 1) Change the password below to your own long password.  2) Run it in phpMyAdmin > SQL tab.
 -- 3) Put the SAME password in includes/config.local.php.
+
 CREATE USER IF NOT EXISTS 'pt_app'@'localhost' IDENTIFIED BY 'group3Hebat';
+
 GRANT SELECT, INSERT, UPDATE ON parceltrack.* TO 'pt_app'@'localhost';
+
 FLUSH PRIVILEGES;
