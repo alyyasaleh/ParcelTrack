@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-page_header('Change password', $user);
+page_header('Change password', $user, 'narrow');
 if ($msg !== null) { echo '<p class="ok">' . e($msg) . '</p>'; }
 if ($err !== null) { echo '<p class="error">' . e($err) . '</p>'; }
 ?>

@@ -17,11 +17,12 @@ if ($user === null) {                                // nobody is logged in
     header('Location: ' . url('/index.php'));
     exit;
 }
-page_header('Log out', $user);
+page_header('Log out', $user, 'narrow');
 ?>
 <p>Do you want to log out?</p>
 <form method="post" action="<?= e(url('/logout.php')) ?>">
   <?= csrf_field() ?>
   <button type="submit">Log out</button>
 </form>
+<p class="alt"><a href="<?= e(url('/index.php')) ?>">Cancel</a></p>
 <?php page_footer();

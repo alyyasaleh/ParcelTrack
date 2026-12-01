@@ -43,12 +43,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 /** Prints one small POST button with the CSRF token, e.g. "Disable". */
-function action_button(int $userId, string $action, string $label): string
+function action_button(int $userId, string $action, string $label, string $class = '', string $confirm = ''): string
 {
     return '<form method="post" style="display:inline">' . csrf_field()
          . '<input type="hidden" name="action" value="' . e($action) . '">'
          . '<input type="hidden" name="user_id" value="' . $userId . '">'
-         . '<button type="submit">' . e($label) . '</button></form>';
+         . '<button type="submit"' . ($class !== '' ? ' class="' . e($class) . '"' : '')
+         . ($confirm !== '' ? ' data-confirm="' . e($confirm) . '"' : '') . '>' . e($label) . '</button></form>';
 }
 
 page_header('Manage users', $admin);
@@ -82,15 +83,22 @@ if ($err !== null) { echo '<p class="error">' . e($err) . '</p>'; }
   <tr>
     <td><?= e($u['username']) ?></td>
     <td><?= e($u['full_name']) ?></td>
-    <td><?= e($u['role']) ?></td>
-    <td><?= e($status) ?></td>
+    <td><span class="badge badge-role"><?= e($u['role']) ?></span></td>
+    <td>
+      <?php
+      echo (int)$u['is_active'] === 1 ? '<span class="badge badge-ok">Active</span>' : '<span class="badge badge-off">Disabled</span>';
+      if ($locked) { echo ' <span class="badge badge-lock">Locked</span>'; }
+      ?>
+    </td>
     <td>
       <?php
       if ($u['role'] !== 'admin') {
-          echo (int)$u['is_active'] === 1 ? action_button($id, 'disable', 'Disable') : action_button($id, 'enable', 'Enable');
+          echo (int)$u['is_active'] === 1
+              ? action_button($id, 'disable', 'Disable', 'btn-danger', 'Disable this account? The user will not be able to log in.')
+              : action_button($id, 'enable', 'Enable', 'btn-ghost');
       }
       if ($locked || (int)$u['failed_attempts'] > 0) {
-          echo ' ' . action_button($id, 'unlock', 'Unlock');
+          echo ' ' . action_button($id, 'unlock', 'Unlock', 'btn-ghost');
       }
       ?>
     </td>
