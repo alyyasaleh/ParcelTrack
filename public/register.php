@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error === null) { $success = true; }
 }
 
-page_header('Register as a seller', current_user());
+page_header('Register as a seller', current_user(), 'narrow');
 
 if ($success) {
     echo '<p class="ok">Your seller account was created. You can now log in.</p>';
@@ -30,7 +30,7 @@ if ($error !== null) { echo '<p class="error">' . e($error) . '</p>'; }
 <form method="post" action="<?= e(url('/register.php')) ?>">
   <?= csrf_field() ?>
   <label>Full name
-    <input type="text" name="full_name" required maxlength="100" value="<?= e($oldName) ?>">
+    <input type="text" name="full_name" required maxlength="100" autofocus value="<?= e($oldName) ?>">
   </label>
   <label>Username (4 to 30 letters, numbers or _)
     <input type="text" name="username" required maxlength="30" autocomplete="username" value="<?= e($oldUser) ?>">
@@ -40,4 +40,5 @@ if ($error !== null) { echo '<p class="error">' . e($error) . '</p>'; }
   </label>
   <button type="submit">Register</button>
 </form>
+<p class="alt">Already have an account? <a href="<?= e(url('/login.php')) ?>">Log in</a></p>
 <?php page_footer();
