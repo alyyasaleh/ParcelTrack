@@ -13,7 +13,7 @@ page_header('Welcome', $user);
     <a class="btn ghost" href="<?= e(url('/track.php')) ?>">Track a parcel</a>
   </p>
 <?php else: ?>
-  <p>You are logged in as <strong><?= e($user['name']) ?></strong> (<?= e($user['role']) ?>).</p>
+  <p>You are logged in as <strong><?= e($user['role']) ?></strong>.</p>
   <div class="cards">
   <?php if ($user['role'] === 'seller'): ?>
     <a class="card" href="<?= e(url('/m2/parcel_new.php')) ?>"><strong>Register parcel</strong><span>Add a new parcel to send</span></a>
