@@ -33,7 +33,7 @@ function page_header(string $title, ?array $user = null, string $bodyClass = '')
                . nav_link('/admin/users.php', 'Users');
         }
         echo nav_link('/change_password.php', 'Change password', 'push')
-           . nav_link('/logout.php', 'Logout (' . $user['name'] . ')');
+           . nav_link('/logout.php', 'Logout');
     }
     echo '</nav><main><h1>' . e($title) . '</h1>';
 }
